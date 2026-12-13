@@ -10,7 +10,8 @@ trait BroadcastsSafely
      */
     public static function dispatchSafely(...$args): void
     {
-        if (config('broadcasting.default') === 'pusher' && blank(config('broadcasting.connections.pusher.key'))) {
+        if (!config('chat.enabled')
+            || (config('broadcasting.default') === 'pusher' && blank(config('broadcasting.connections.pusher.key')))) {
             return;
         }
         try {

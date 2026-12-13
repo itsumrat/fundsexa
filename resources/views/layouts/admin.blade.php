@@ -24,11 +24,13 @@
       <a class="sidebar-link {{ request()->routeIs('admin.customers*') ? 'active' : '' }}" href="{{ route('admin.customers') }}">
         <span class="s-icon">👥</span> Customers
       </a>
+      @if(config('chat.enabled'))
       <a class="sidebar-link {{ request()->routeIs('admin.messages') ? 'active' : '' }}" href="{{ route('admin.messages') }}" style="position:relative;">
         <span class="s-icon">💬</span> Messages
         @php $msgBadge = \App\Models\Message::unseenByAdminCount(); @endphp
         <span id="msgBadge" style="position:absolute;right:12px;top:50%;transform:translateY(-50%);background:#dc2626;color:#fff;border-radius:50px;min-width:18px;height:18px;padding:0 5px;font-size:10px;font-weight:700;display:flex;align-items:center;justify-content:center;line-height:1;" @if($msgBadge === 0) hidden @endif>{{ $msgBadge }}</span>
       </a>
+      @endif
       <div class="nav-section-label">Investments & Transactions</div>
       <a class="sidebar-link {{ request()->routeIs('admin.plans*') ? 'active' : '' }}" href="{{ route('admin.plans') }}">
         <span class="s-icon">📈</span> Investments
@@ -91,6 +93,7 @@
     setTimeout(()=>t.classList.remove('show'),2600);
   }
 </script>
+@if(config('chat.enabled'))
 @include('partials.chat-scripts')
 <script src="{{ asset('js/chat-alerts.js') }}"></script>
 <script>
@@ -123,6 +126,7 @@
     });
   })();
 </script>
+@endif
 @stack('modals')
 @stack('scripts')
 <script>

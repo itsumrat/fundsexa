@@ -1,4 +1,5 @@
 {{-- Floating support chat for logged-in customers (include just before </body>) --}}
+@if(config('chat.enabled'))
 @auth
 @unless(auth()->user()->is_admin)
 @php $chatUnread = \App\Models\Message::unseenCount(auth()->id()); @endphp
@@ -55,3 +56,4 @@
 <script src="{{ asset('js/customer-chat.js') }}"></script>
 @endunless
 @endauth
+@endif

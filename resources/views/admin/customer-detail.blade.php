@@ -10,7 +10,9 @@
   <span class="badge {{ $user->is_active ? 'badge-green' : 'badge-gray' }}">
     {{ $user->is_active ? 'Active' : 'Inactive' }}
   </span>
+  @if(config('chat.enabled'))
   <a href="{{ route('admin.messages', $user->id) }}" class="btn btn-primary btn-sm ms-auto">💬 Chat with {{ $user->name }}</a>
+  @endif
 </div>
 
 @if(session('success'))

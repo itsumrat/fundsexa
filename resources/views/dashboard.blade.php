@@ -169,6 +169,7 @@
         <span class="menu-label">History</span>
       </button>
     </div>
+    @if(config('chat.enabled'))
     <div class="col-4">
       <button class="menu-card w-100" data-open-chat style="position:relative;">
         <span class="menu-icon">📨</span>
@@ -176,6 +177,7 @@
         <span class="js-chat-badge" style="position:absolute;top:8px;right:8px;background:#dc2626;color:#fff;border-radius:50%;width:18px;height:18px;font-size:10px;font-weight:700;display:flex;align-items:center;justify-content:center;" @if($unreadCount === 0) hidden @endif>{{ $unreadCount }}</span>
       </button>
     </div>
+    @endif
   </div>
 
   {{-- ── TRANSACTION HISTORY ─────────────────────────────── --}}

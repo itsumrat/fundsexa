@@ -26,9 +26,12 @@ Route::middleware(['auth'])->group(function () {
     Route::get('/profile/edit', [\App\Http\Controllers\ProfileController::class, 'edit'])->name('profile.edit');
     Route::post('/plan-request', [PlanRequestController::class, 'store'])->name('plan-request.store');
     Route::post('/profile/update', [\App\Http\Controllers\ProfileController::class, 'update'])->name('profile.update');
-    Route::post('/messages/seen', [DashboardController::class, 'markMessagesSeen'])->name('messages.seen');
-    Route::post('/messages', [\App\Http\Controllers\ChatController::class, 'send'])->name('messages.send');
-    Route::get('/messages/thread', [\App\Http\Controllers\ChatController::class, 'thread'])->name('messages.thread');
+    // Chat (turned off with CHAT_ENABLED=false)
+    Route::middleware('chat')->group(function () {
+        Route::post('/messages/seen', [DashboardController::class, 'markMessagesSeen'])->name('messages.seen');
+        Route::post('/messages', [\App\Http\Controllers\ChatController::class, 'send'])->name('messages.send');
+        Route::get('/messages/thread', [\App\Http\Controllers\ChatController::class, 'thread'])->name('messages.thread');
+    });
 });
 
 // ── Admin routes ──────────────────────────────────────────
@@ -74,12 +77,14 @@ Route::middleware(['auth', 'admin'])
         Route::get('/plan-settings', [PlanSettingController::class, 'index'])->name('plan-settings');
         Route::patch('/plan-settings/{planSetting}', [PlanSettingController::class, 'update'])->name('plan-settings.update');
 
-        // Messages
-        Route::get('/messages/{user?}', [MessageController::class, 'index'])->whereNumber('user')->name('messages');
-        Route::get('/messages/{user}/thread', [MessageController::class, 'thread'])->whereNumber('user')->name('messages.thread');
-        Route::post('/customers/{user}/messages', [MessageController::class, 'store'])->name('messages.store');
-        Route::post('/customers/{user}/messages/seen', [MessageController::class, 'markSeen'])->name('messages.seen');
-        Route::delete('/messages/{message}', [MessageController::class, 'destroy'])->name('messages.destroy');
+        // Messages (turned off with CHAT_ENABLED=false)
+        Route::middleware('chat')->group(function () {
+            Route::get('/messages/{user?}', [MessageController::class, 'index'])->whereNumber('user')->name('messages');
+            Route::get('/messages/{user}/thread', [MessageController::class, 'thread'])->whereNumber('user')->name('messages.thread');
+            Route::post('/customers/{user}/messages', [MessageController::class, 'store'])->name('messages.store');
+            Route::post('/customers/{user}/messages/seen', [MessageController::class, 'markSeen'])->name('messages.seen');
+            Route::delete('/messages/{message}', [MessageController::class, 'destroy'])->name('messages.destroy');
+        });
 
         // Admin Change Password
         Route::get('/password/change', [AdminPasswordController::class, 'create'])->name('password.change');
